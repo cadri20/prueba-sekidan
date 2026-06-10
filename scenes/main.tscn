@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://dk18323bdh8pm"]
 
 [ext_resource type="PackedScene" uid="uid://r3fmgm1emhxc" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://c8csd8g1m8sqk" path="res://entities/enemy/enemy.tscn" id="4_enemy"]
 
 [node name="Node2D" type="Node2D" unique_id=362360994]
+
+[node name="Enemy" parent="." unique_id=1756326506 instance=ExtResource("4_enemy")]
 
 [node name="Player" parent="." unique_id=1119992188 instance=ExtResource("1_o5qli")]
