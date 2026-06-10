@@ -4,7 +4,7 @@ var _player: CharacterBody2D
 var _animated_sprite: AnimatedSprite2D
 var _hitbox: HitboxComponent
 var _timer: float = 0.0
-var _duration: float = 0.3
+var _duration: float = 0.8
 
 func enter() -> void:
 	_player = get_owner() as CharacterBody2D
