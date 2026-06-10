@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://tileset_floor"]
+
+[sub_resource type="TileSet" id="TileSet_floor"]
+sources/0 = SubResource("TileSetAtlasSource_floor")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_floor"]
+texture = SubResource("ImageTexture_floor")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+
+[sub_resource type="ImageTexture" id="ImageTexture_floor"]
+size = Vector2i(32, 32)
+has_alpha = false
