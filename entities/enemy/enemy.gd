@@ -53,13 +53,9 @@ func _on_health_changed(current: int, max_h: int) -> void:
 
 func _on_health_depleted() -> void:
 	state_machine.transition_to("dead")
-	_trigger_death_particles()
+	#_trigger_death_particles()
 
-func _trigger_death_particles() -> void:
-	var particles: CPUParticles2D = get_node_or_null("DeathParticles") as CPUParticles2D
-	if particles:
-		particles.global_position = global_position
-		particles.restart()
+
 
 func _on_damage_taken(amount: int, knockback: Vector2, from_position: Vector2) -> void:
 	if state_machine.current_state and state_machine.current_state.name == "dead":
@@ -74,7 +70,7 @@ func _on_damage_taken(amount: int, knockback: Vector2, from_position: Vector2) -
 
 func _flash_sprite() -> void:
 	var sprite: ColorRect = get_node_or_null("Sprite") as ColorRect
-	if sprite:
+	if false:
 		var tween: Tween = create_tween()
 		sprite.modulate = Color.WHITE
 		tween.tween_property(sprite, "modulate", Color(1.5, 1.5, 1.5, 1.0), 0.05)

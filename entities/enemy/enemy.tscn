@@ -13,11 +13,11 @@
 [ext_resource type="Script" uid="uid://phb0gpo7ur0b" path="res://components/hurtbox_component.gd" id="10"]
 [ext_resource type="Script" uid="uid://dl6q1vovhmcdk" path="res://components/hitbox_component.gd" id="11"]
 [ext_resource type="Script" uid="uid://c8p0kl70xq5so" path="res://entities/player/states/state_machine.gd" id="12"]
-[ext_resource type="Script" path="res://entities/enemy/states/enemy_patrol_state.gd" id="13"]
-[ext_resource type="Script" path="res://entities/enemy/states/enemy_chase_state.gd" id="14"]
-[ext_resource type="Script" path="res://entities/enemy/states/enemy_attack_state.gd" id="15"]
-[ext_resource type="Script" path="res://entities/enemy/states/enemy_hurt_state.gd" id="16"]
-[ext_resource type="Script" path="res://entities/enemy/states/enemy_dead_state.gd" id="17"]
+[ext_resource type="Script" uid="uid://n84cpvwd8p3m" path="res://entities/enemy/states/enemy_patrol_state.gd" id="13"]
+[ext_resource type="Script" uid="uid://b5pv4pvpd7t8q" path="res://entities/enemy/states/enemy_chase_state.gd" id="14"]
+[ext_resource type="Script" uid="uid://cq5rghkksxyy2" path="res://entities/enemy/states/enemy_attack_state.gd" id="15"]
+[ext_resource type="Script" uid="uid://bsk6lvcgm0wt" path="res://entities/enemy/states/enemy_hurt_state.gd" id="16"]
+[ext_resource type="Script" uid="uid://1xayq7v8y3va" path="res://entities/enemy/states/enemy_dead_state.gd" id="17"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_t1g2p"]
 atlas = ExtResource("1_721x4")
@@ -391,45 +391,43 @@ sprite_frames = SubResource("SpriteFrames_18xtp")
 animation = &"up_defence"
 frame_progress = 0.7169027
 
-[node name="HealthComponent" type="Node" parent="."]
+[node name="HealthComponent" type="Node" parent="." unique_id=1685347816]
 script = ExtResource("9")
 
-[node name="HurtboxComponent" type="Area2D" parent="."]
+[node name="HurtboxComponent" type="Area2D" parent="." unique_id=245648501]
 collision_layer = 8
 collision_mask = 16
 script = ExtResource("10")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=1048201990]
 shape = SubResource("CircleShape2D_a1b2c")
 
-[node name="HitboxComponent" type="Area2D" parent="."]
+[node name="HitboxComponent" type="Area2D" parent="." unique_id=350306232]
 collision_layer = 4
 collision_mask = 8
 monitoring = false
 script = ExtResource("11")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxComponent" unique_id=1352948759]
 shape = SubResource("CircleShape2D_d3e4f")
 
-[node name="DeathParticles" type="CPUParticles2D" parent="."]
+[node name="Sprite" type="ColorRect" parent="." unique_id=684779905]
 
-[node name="Sprite" type="ColorRect" parent="."]
-
-[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+[node name="StateMachine" type="Node" parent="." unique_id=1949852582 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("12")
 initial_state = NodePath("patrol")
 
-[node name="patrol" type="Node" parent="StateMachine"]
+[node name="patrol" type="Node" parent="StateMachine" unique_id=612383976]
 script = ExtResource("13")
 
-[node name="chase" type="Node" parent="StateMachine"]
+[node name="chase" type="Node" parent="StateMachine" unique_id=567165305]
 script = ExtResource("14")
 
-[node name="attack" type="Node" parent="StateMachine"]
+[node name="attack" type="Node" parent="StateMachine" unique_id=526959718]
 script = ExtResource("15")
 
-[node name="hurt" type="Node" parent="StateMachine"]
+[node name="hurt" type="Node" parent="StateMachine" unique_id=1500963074]
 script = ExtResource("16")
 
-[node name="dead" type="Node" parent="StateMachine"]
+[node name="dead" type="Node" parent="StateMachine" unique_id=1456959447]
 script = ExtResource("17")
