@@ -66,12 +66,12 @@ func _on_damage_taken(amount: int, knockback: Vector2, from_position: Vector2) -
 	velocity = knockback_dir * 200.0
 
 func _flash_sprite() -> void:
-	var sprite: ColorRect = get_node_or_null("Sprite") as ColorRect
-	if false:
-		var tween: Tween = create_tween()
-		sprite.modulate = Color.WHITE
-		tween.tween_property(sprite, "modulate", Color(1.5, 1.5, 1.5, 1.0), 0.05)
-		tween.tween_property(sprite, "modulate", Color.WHITE, 0.1)
+	var sprite: Node = get_node_or_null("AnimatedSprite2D")
+	if not sprite:
+		return
+	var tween: Tween = create_tween()
+	sprite.modulate = Color.RED
+	tween.tween_property(sprite, "modulate", Color.WHITE, 0.2)
 
 func get_facing_direction() -> Vector2:
 	return _facing_direction
