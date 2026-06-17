@@ -3,7 +3,7 @@ extends Node
 const PLAYER_SPEED: float = 150.0
 const PLAYER_HEALTH: int = 100
 const PLAYER_ATTACK_DAMAGE: int = 25
-const PLAYER_ATTACK_DURATION: float = 0.3
+const PLAYER_ATTACK_DURATION: float = 0.8
 const PLAYER_HURT_DURATION: float = 0.5
 const PLAYER_ATTACK_COOLDOWN: float = 0.4
 const PLAYER_FOLLOW_RANGE: float = 200.0

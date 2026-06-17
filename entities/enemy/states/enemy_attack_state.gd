@@ -24,12 +24,12 @@ func physics_update(delta: float) -> void:
 	_enemy.velocity = Vector2.ZERO
 	_enemy.move_and_slide()
 	if _attack_timer <= 0.0:
-		_enemy.hitbox_component.monitoring = true
+		_enemy.hitbox_component.set_deferred("monitoring", true)
 		_attack_timer = _enemy.attack_cooldown
 		await get_tree().create_timer(0.2).timeout
-		_enemy.hitbox_component.monitoring = false
+		_enemy.hitbox_component.set_deferred("monitoring", false)
 	if player_body.global_position.distance_to(_enemy.global_position) > _enemy.attack_range * 1.5:
 		state_machine.transition_to("chase")
 
 func exit() -> void:
-	_enemy.hitbox_component.monitoring = false
+	_enemy.hitbox_component.set_deferred("monitoring", false)

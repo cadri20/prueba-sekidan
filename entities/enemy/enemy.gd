@@ -24,6 +24,7 @@ var _screen_shake: Node = null
 
 func _ready() -> void:
 	health_component.max_health = health
+	health_component.current_health = health
 	health_component.health_changed.connect(_on_health_changed)
 	health_component.health_depleted.connect(_on_health_depleted)
 	hurtbox_component.damage_taken.connect(_on_damage_taken)
@@ -47,6 +48,7 @@ func _is_player_in_detection_range() -> bool:
 	return player_body.global_position.distance_to(global_position) <= detection_range
 
 func _on_health_changed(current: int, max_h: int) -> void:
+	print("Enemy health: %d/%d" % [current, max_h]);
 	pass
 
 func _on_health_depleted() -> void:

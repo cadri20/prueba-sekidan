@@ -278,7 +278,7 @@ shape = SubResource("CircleShape2D_xf7gy")
 
 [node name="HitboxComponent" type="Area2D" parent="." unique_id=387691614]
 collision_layer = 4
-collision_mask = 32
+collision_mask = 8
 monitoring = false
 script = ExtResource("9_3tjej")
 damage = 25

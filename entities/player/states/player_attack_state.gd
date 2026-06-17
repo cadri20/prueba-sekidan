@@ -1,10 +1,11 @@
 extends State
 
+const ATTACK_DURATION: float = 0.8
+
 var _player: CharacterBody2D
 var _animated_sprite: AnimatedSprite2D
 var _hitbox: HitboxComponent
 var _timer: float = 0.0
-var _duration: float = 0.8
 
 func enter() -> void:
 	_player = get_owner() as CharacterBody2D
@@ -13,14 +14,26 @@ func enter() -> void:
 	if _animated_sprite and _animated_sprite.sprite_frames.has_animation("attack"):
 		_animated_sprite.play("attack")
 	if _hitbox:
-		_hitbox.monitoring = true
+		_hitbox.set_deferred("monitoring", true)
 	_timer = 0.0
 
 func physics_update(delta: float) -> void:
+	if not _player:
+		return
 	_timer += delta
-	if _timer >= _duration:
-		state_machine.transition_to("idle")
+
+	var input_dir: Vector2 = _player.get_input_direction()
+	_player.velocity = input_dir * _player.speed * 0.5
+	_player.move_and_slide()
+	if input_dir != Vector2.ZERO:
+		_player.update_facing_direction()
+
+	if _timer >= ATTACK_DURATION:
+		if input_dir != Vector2.ZERO:
+			state_machine.transition_to("walk")
+		else:
+			state_machine.transition_to("idle")
 
 func exit() -> void:
 	if _hitbox:
-		_hitbox.monitoring = false
+		_hitbox.set_deferred("monitoring", false)

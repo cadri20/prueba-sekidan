@@ -13,7 +13,7 @@ func enter() -> void:
 	if _animated_sprite and _animated_sprite.sprite_frames.has_animation("hurt"):
 		_animated_sprite.play("hurt")
 	if _hitbox:
-		_hitbox.monitoring = false
+		_hitbox.set_deferred("monitoring", false)
 	_player.velocity = Vector2.ZERO
 	_timer = 0.0
 
