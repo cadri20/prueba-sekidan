@@ -8,10 +8,11 @@ signal hit_landed(hurtbox: HurtboxComponent)
 
 func _ready() -> void:
 	area_entered.connect(_on_area_entered)
-	monitoring = true
 	monitorable = true
 
 func _on_area_entered(area: Area2D) -> void:
 	if area is HurtboxComponent:
+		if area.get_owner() == get_owner():
+			return
 		hit_landed.emit(area)
 		area.receive_hit(damage, knockback_force, global_position)

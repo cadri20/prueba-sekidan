@@ -53,9 +53,6 @@ func _on_health_changed(current: int, max_h: int) -> void:
 
 func _on_health_depleted() -> void:
 	state_machine.transition_to("dead")
-	#_trigger_death_particles()
-
-
 
 func _on_damage_taken(amount: int, knockback: Vector2, from_position: Vector2) -> void:
 	if state_machine.current_state and state_machine.current_state.name == "dead":

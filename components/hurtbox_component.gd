@@ -7,7 +7,7 @@ signal damage_taken(amount: int, knockback: Vector2, from_position: Vector2)
 
 func _ready() -> void:
 	area_entered.connect(_on_area_entered)
-	monitoring = true
+	monitoring = false
 	monitorable = true
 
 func _on_area_entered(area: Area2D) -> void:
