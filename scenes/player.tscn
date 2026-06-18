@@ -254,7 +254,7 @@ radius = 18.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_hk8zq"]
 radius = 22.0
 
-[node name="Player" type="CharacterBody2D" unique_id=1622959584]
+[node name="Player" type="CharacterBody2D" unique_id=1622959584 groups=["player"]]
 collision_mask = 66
 script = ExtResource("1_g2els")
 
@@ -263,7 +263,7 @@ shape = SubResource("CircleShape2D_6aj3x")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1594857982]
 sprite_frames = SubResource("SpriteFrames_3v2ag")
-animation = &"hurt"
+animation = &"attack"
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1000622519]
 script = ExtResource("7_qcjpx")
