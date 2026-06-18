@@ -1,12 +1,11 @@
 extends Node2D
 
-@onready var player: CharacterBody2D = $Player
+@onready var player: Player = $Player
 @onready var camera: Camera2D = $Camera2D
-@onready var screen_shake: Node2D = $ScreenShake
-@onready var damage_flash: Node2D = $DamageFlash
-@onready var hitstop: Node = $Hitstop
-@onready var health_bar: ProgressBar = $CanvasLayer/PlayerHealthBar/HealthBar
-@onready var health_label: Label = $CanvasLayer/PlayerHealthBar/HealthLabel
+@onready var screen_shake: ScreenShake = $ScreenShake
+@onready var damage_flash: DamageFlash = $DamageFlash
+@onready var hitstop: Hitstop = $Hitstop
+@onready var health_bar_ui: HealthBarUI = $CanvasLayer/PlayerHealthBar
 
 func _ready() -> void:
 	player.add_to_group("player")
@@ -17,25 +16,17 @@ func _ready() -> void:
 
 	_connect_enemy_signals()
 
-	if health_bar:
-		health_bar.max_value = player.health_component.max_health
-		health_bar.value = player.health_component.current_health
-	if health_label:
-		health_label.text = "%d/%d" % [player.health_component.current_health, player.health_component.max_health]
+	health_bar_ui.setup(player.health_component.max_health, player.health_component.current_health)
 
 func _connect_enemy_signals() -> void:
-	for enemy_node in get_tree().get_nodes_in_group("enemy"):
+	for enemy_node: Node in get_tree().get_nodes_in_group("enemy"):
 		var enemy: Enemy = enemy_node as Enemy
 		if enemy:
 			enemy.screen_shake_requested.connect(func(): screen_shake.trigger())
 			enemy.damage_flash_requested.connect(func(): damage_flash.trigger())
 
 func _on_player_health_changed(current: int, max_h: int) -> void:
-	if health_bar:
-		health_bar.max_value = max_h
-		health_bar.value = current
-	if health_label:
-		health_label.text = "%d/%d" % [current, max_h]
+	health_bar_ui.update_health(current, max_h)
 
 func _on_screen_shake_requested() -> void:
 	screen_shake.trigger()

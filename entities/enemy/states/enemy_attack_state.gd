@@ -17,14 +17,10 @@ func enter() -> void:
 	_dealt_damage = false
 	_play_attack_animation()
 	_enemy.update_hitbox_position()
-	_enemy.hitbox_component.set_deferred("monitoring", false)
+	_enemy.set_hitbox_monitoring(false)
 
 func _play_attack_animation() -> void:
-	if not _enemy.animated_sprite:
-		return
-	var anim_name: String = _get_attack_animation_name()
-	if _enemy.animated_sprite.sprite_frames.has_animation(anim_name):
-		_enemy.animated_sprite.play(anim_name)
+	_enemy.play_animation(_get_attack_animation_name())
 
 func _get_attack_animation_name() -> String:
 	var dir: Vector2 = _enemy.facing_direction
@@ -38,8 +34,8 @@ func _get_attack_animation_name() -> String:
 func physics_update(delta: float) -> void:
 	if not _enemy:
 		return
-	var player_body: CharacterBody2D = _enemy.get_player()
-	if not player_body or player_body.health_component.is_dead():
+	var player_body: Player = _enemy.get_player()
+	if not player_body or player_body.is_dead():
 		state_machine.transition_to("patrol")
 		return
 
@@ -58,30 +54,30 @@ func physics_update(delta: float) -> void:
 		Phase.WINDUP:
 			if _timer >= windup_time:
 				_phase = Phase.ACTIVE
-				_enemy.hitbox_component.set_deferred("monitoring", true)
+				_enemy.set_hitbox_monitoring(true)
 		Phase.ACTIVE:
-			if not _dealt_damage and _enemy.hitbox_component.monitoring:
+			if not _dealt_damage and _enemy.is_hitbox_monitoring():
 				_dealt_damage = _try_deal_damage()
 			if _timer >= active_end:
 				_phase = Phase.RECOVERY
-				_enemy.hitbox_component.set_deferred("monitoring", false)
+				_enemy.set_hitbox_monitoring(false)
 		Phase.RECOVERY:
 			if _timer >= _enemy.attack_cooldown:
 				if player_body.global_position.distance_to(_enemy.global_position) <= _enemy.attack_range * 1.5:
 					_phase = Phase.WINDUP
 					_timer = 0.0
 					_dealt_damage = false
-					_enemy.hitbox_component.set_deferred("monitoring", false)
+					_enemy.set_hitbox_monitoring(false)
 					_play_attack_animation()
 				else:
 					state_machine.transition_to("chase")
 
 func _try_deal_damage() -> bool:
-	for area in _enemy.hitbox_component.get_overlapping_areas():
+	for area: Area2D in _enemy.hitbox_component.get_overlapping_areas():
 		if area is HurtboxComponent and area.owner_entity != _enemy:
 			area.receive_hit(_enemy.damage, Vector2.ZERO, _enemy.global_position)
 			return true
 	return false
 
 func exit() -> void:
-	_enemy.hitbox_component.set_deferred("monitoring", false)
+	_enemy.set_hitbox_monitoring(false)

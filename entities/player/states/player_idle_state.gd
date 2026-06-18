@@ -4,8 +4,7 @@ var _player: Player
 
 func enter() -> void:
 	_player = host as Player
-	if _player and _player.animated_sprite and _player.animated_sprite.sprite_frames.has_animation("idle"):
-		_player.animated_sprite.play("idle")
+	_player.play_animation("idle")
 
 func physics_update(_delta: float) -> void:
 	if not _player:

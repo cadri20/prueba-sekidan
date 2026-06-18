@@ -1,4 +1,5 @@
 extends Control
+class_name HealthBarUI
 
 @onready var health_bar: ProgressBar = $HealthBar
 @onready var health_label: Label = $HealthLabel

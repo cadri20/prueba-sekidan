@@ -3,7 +3,7 @@ class_name HurtboxComponent
 
 signal damage_taken(amount: int, knockback: Vector2, from_position: Vector2)
 
-@export var owner_entity: CharacterBody2D = null
+@export var owner_entity: Node2D = null
 
 func _ready() -> void:
 	area_entered.connect(_on_area_entered)

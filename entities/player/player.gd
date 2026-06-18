@@ -68,6 +68,32 @@ func set_invincible(duration: float) -> void:
 	if _invincible_timer <= 0.0 and animated_sprite:
 		animated_sprite.visible = true
 
+func is_dead() -> bool:
+	return health_component.is_dead()
+
+func play_animation(anim_name: String) -> void:
+	if animated_sprite and animated_sprite.sprite_frames.has_animation(anim_name):
+		animated_sprite.play(anim_name)
+
+func set_hitbox_monitoring(active: bool) -> void:
+	hitbox_component.set_deferred("monitoring", active)
+
+func is_hitbox_monitoring() -> bool:
+	return hitbox_component.monitoring
+
+func connect_frame_changed(callback: Callable) -> void:
+	if animated_sprite:
+		animated_sprite.frame_changed.connect(callback)
+
+func disconnect_frame_changed(callback: Callable) -> void:
+	if animated_sprite:
+		animated_sprite.frame_changed.disconnect(callback)
+
+func get_animation_frame() -> int:
+	if animated_sprite:
+		return animated_sprite.frame
+	return 0
+
 func _on_health_depleted() -> void:
 	state_machine.transition_to("dead")
 

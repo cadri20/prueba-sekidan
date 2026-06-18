@@ -1,4 +1,5 @@
 extends Node
+class_name Hitstop
 
 var _hitstop_timer: float = 0.0
 var _original_time_scale: float = 1.0

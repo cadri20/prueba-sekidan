@@ -5,8 +5,7 @@ var _current_speed: float = 0.0
 
 func enter() -> void:
 	_player = host as Player
-	if _player and _player.animated_sprite and _player.animated_sprite.sprite_frames.has_animation("walk"):
-		_player.animated_sprite.play("walk")
+	_player.play_animation("walk")
 	_current_speed = _player.speed
 
 func physics_update(_delta: float) -> void:

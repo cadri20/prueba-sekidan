@@ -14,5 +14,6 @@ func _on_area_entered(area: Area2D) -> void:
 	if area is HurtboxComponent:
 		if area.get_owner() == get_owner():
 			return
-		hit_landed.emit(area)
-		area.receive_hit(damage, knockback_force, global_position)
+		var hurtbox: HurtboxComponent = area as HurtboxComponent
+		hit_landed.emit(hurtbox)
+		hurtbox.receive_hit(damage, knockback_force, global_position)

@@ -6,8 +6,7 @@ var _enemy: Enemy
 
 func enter() -> void:
 	_enemy = host as Enemy
-	if _enemy and _enemy.animated_sprite and _enemy.animated_sprite.sprite_frames.has_animation("run"):
-		_enemy.animated_sprite.play("run")
+	_enemy.play_animation("run")
 
 func physics_update(_delta: float) -> void:
 	if not _enemy:
