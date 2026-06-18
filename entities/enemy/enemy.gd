@@ -1,9 +1,6 @@
 extends CharacterBody2D
 class_name Enemy
 
-signal health_changed(current_health: int, max_health: int)
-signal health_depleted
-
 @export var speed: float = 80.0
 @export var health: int = 60
 @export var damage: int = 15
@@ -35,7 +32,7 @@ func _ready() -> void:
 	_screen_shake = get_node_or_null("/root/Main/ScreenShake")
 	_generate_patrol_points()
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	_player = get_tree().get_first_node_in_group("player")
 
 func _generate_patrol_points() -> void:
@@ -56,7 +53,7 @@ func _on_health_changed(current: int, max_h: int) -> void:
 func _on_health_depleted() -> void:
 	state_machine.transition_to("dead")
 
-func _on_damage_taken(amount: int, knockback: Vector2, from_position: Vector2) -> void:
+func _on_damage_taken(amount: int, _knockback: Vector2, from_position: Vector2) -> void:
 	if state_machine.current_state and state_machine.current_state.name == "dead":
 		return
 	health_component.take_damage(amount)

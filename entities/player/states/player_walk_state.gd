@@ -11,7 +11,7 @@ func enter() -> void:
 		_animated_sprite.play("walk")
 	_current_speed = _player.speed
 
-func physics_update(delta: float) -> void:
+func physics_update(_delta: float) -> void:
 	if not _player:
 		return
 	var input_dir: Vector2 = _player.get_input_direction()

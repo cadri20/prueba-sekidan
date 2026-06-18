@@ -22,7 +22,6 @@ var _hitstop: Node
 
 func _ready() -> void:
 	health_component.max_health = health
-	health_component.health_changed.connect(_on_health_changed)
 	health_component.health_depleted.connect(_on_health_depleted)
 	hurtbox_component.damage_taken.connect(_on_damage_taken)
 	hurtbox_component.owner_entity = self
@@ -74,13 +73,10 @@ func set_invincible(duration: float) -> void:
 func get_facing_direction() -> Vector2:
 	return _facing_direction
 
-func _on_health_changed(current: int, max_h: int) -> void:
-	pass
-
 func _on_health_depleted() -> void:
 	state_machine.transition_to("dead")
 
-func _on_damage_taken(amount: int, knockback: Vector2, from_position: Vector2) -> void:
+func _on_damage_taken(amount: int, _knockback: Vector2, from_position: Vector2) -> void:
 	if _invincible_timer > 0.0:
 		return
 	_invincible_timer = INVINCIBILITY_DURATION
