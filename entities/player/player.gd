@@ -12,7 +12,10 @@ extends CharacterBody2D
 
 const HITBOX_OFFSET_X: float = 20.0
 
+const INVINCIBILITY_DURATION: float = 0.5
+
 var _facing_direction: Vector2 = Vector2.DOWN
+var _invincible_timer: float = 0.0
 var _damage_flash: Node
 var _screen_shake: Node
 var _hitstop: Node
@@ -33,8 +36,13 @@ func _on_hit_landed(_hurtbox: HurtboxComponent) -> void:
 	if _hitstop:
 		_hitstop.trigger_hitstop(0.06)
 
-func _physics_process(_delta: float) -> void:
-	pass
+func _physics_process(delta: float) -> void:
+	if _invincible_timer > 0.0:
+		_invincible_timer -= delta
+		if animated_sprite:
+			animated_sprite.visible = fmod(_invincible_timer, 0.12) > 0.06
+	elif animated_sprite and not animated_sprite.visible:
+		animated_sprite.visible = true
 
 func get_input_direction() -> Vector2:
 	var direction: Vector2 = Vector2.ZERO
@@ -58,6 +66,11 @@ func update_hitbox_position() -> void:
 	var offset_x: float = -HITBOX_OFFSET_X if animated_sprite.flip_h else HITBOX_OFFSET_X
 	hitbox_collision.position.x = offset_x
 
+func set_invincible(duration: float) -> void:
+	_invincible_timer = duration
+	if _invincible_timer <= 0.0 and animated_sprite:
+		animated_sprite.visible = true
+
 func get_facing_direction() -> Vector2:
 	return _facing_direction
 
@@ -68,6 +81,9 @@ func _on_health_depleted() -> void:
 	state_machine.transition_to("dead")
 
 func _on_damage_taken(amount: int, knockback: Vector2, from_position: Vector2) -> void:
+	if _invincible_timer > 0.0:
+		return
+	_invincible_timer = INVINCIBILITY_DURATION
 	health_component.take_damage(amount)
 	if _damage_flash:
 		_damage_flash.trigger()
