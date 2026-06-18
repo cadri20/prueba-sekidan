@@ -13,6 +13,7 @@ func _ready() -> void:
 		if child is State:
 			states[child.name.to_lower()] = child
 			child.state_machine = self
+			child.host = get_parent()
 	if initial_state:
 		current_state = initial_state
 		current_state.enter()

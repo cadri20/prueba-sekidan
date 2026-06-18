@@ -3,10 +3,7 @@ extends Node2D
 var _shake_timer: float = 0.0
 var _shake_duration: float = 0.25
 var _intensity: float = 8.0
-var _camera: Camera2D
-
-func _ready() -> void:
-	_camera = get_parent() as Camera2D
+@onready var _camera: Camera2D = get_parent() as Camera2D
 
 func trigger(duration: float = 0.25, intensity: float = 8.0) -> void:
 	_shake_timer = duration

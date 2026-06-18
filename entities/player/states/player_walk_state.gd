@@ -1,14 +1,12 @@
 extends State
 
-var _player: CharacterBody2D
-var _animated_sprite: AnimatedSprite2D
+var _player: Player
 var _current_speed: float = 0.0
 
 func enter() -> void:
-	_player = get_owner() as CharacterBody2D
-	_animated_sprite = _player.get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D
-	if _animated_sprite and _animated_sprite.sprite_frames.has_animation("walk"):
-		_animated_sprite.play("walk")
+	_player = host as Player
+	if _player and _player.animated_sprite and _player.animated_sprite.sprite_frames.has_animation("walk"):
+		_player.animated_sprite.play("walk")
 	_current_speed = _player.speed
 
 func physics_update(_delta: float) -> void:

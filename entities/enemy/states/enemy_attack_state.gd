@@ -6,14 +6,12 @@ const ACTIVE_RATIO: float = 0.2
 enum Phase { WINDUP, ACTIVE, RECOVERY }
 
 var _enemy: Enemy
-var _animated_sprite: AnimatedSprite2D
 var _timer: float = 0.0
 var _phase: Phase = Phase.WINDUP
 var _dealt_damage: bool = false
 
 func enter() -> void:
-	_enemy = get_owner() as Enemy
-	_animated_sprite = _enemy.get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D
+	_enemy = host as Enemy
 	_timer = 0.0
 	_phase = Phase.WINDUP
 	_dealt_damage = false
@@ -22,14 +20,14 @@ func enter() -> void:
 	_enemy.hitbox_component.set_deferred("monitoring", false)
 
 func _play_attack_animation() -> void:
-	if not _animated_sprite:
+	if not _enemy.animated_sprite:
 		return
 	var anim_name: String = _get_attack_animation_name()
-	if _animated_sprite.sprite_frames.has_animation(anim_name):
-		_animated_sprite.play(anim_name)
+	if _enemy.animated_sprite.sprite_frames.has_animation(anim_name):
+		_enemy.animated_sprite.play(anim_name)
 
 func _get_attack_animation_name() -> String:
-	var dir: Vector2 = _enemy._facing_direction
+	var dir: Vector2 = _enemy.facing_direction
 	if absf(dir.x) >= absf(dir.y):
 		return "right_attack"
 	elif dir.y > 0:
@@ -40,12 +38,12 @@ func _get_attack_animation_name() -> String:
 func physics_update(delta: float) -> void:
 	if not _enemy:
 		return
-	var player_body: CharacterBody2D = _enemy._player as CharacterBody2D
+	var player_body: CharacterBody2D = _enemy.get_player()
 	if not player_body or player_body.health_component.is_dead():
 		state_machine.transition_to("patrol")
 		return
 
-	_enemy._facing_direction = (player_body.global_position - _enemy.global_position).normalized()
+	_enemy.facing_direction = (player_body.global_position - _enemy.global_position).normalized()
 	_enemy.update_sprite_facing()
 	_enemy.update_hitbox_position()
 	_enemy.velocity = Vector2.ZERO

@@ -2,6 +2,7 @@ extends Node
 class_name State
 
 var state_machine: StateMachine
+var host: Node
 
 func enter() -> void:
 	pass

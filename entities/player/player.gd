@@ -1,4 +1,9 @@
 extends CharacterBody2D
+class_name Player
+
+signal screen_shake_requested
+signal damage_flash_requested
+signal hitstop_requested(duration: float)
 
 @export var speed: float = 150.0
 @export var health: int = 100
@@ -11,14 +16,12 @@ extends CharacterBody2D
 @onready var hitbox_collision: CollisionShape2D = $HitboxComponent/CollisionShape2D
 
 const HITBOX_OFFSET_X: float = 20.0
-
 const INVINCIBILITY_DURATION: float = 0.5
+const KNOCKBACK_FORCE: float = 200.0
+const HITSTOP_DURATION: float = 0.06
 
-var _facing_direction: Vector2 = Vector2.DOWN
+var facing_direction: Vector2 = Vector2.DOWN
 var _invincible_timer: float = 0.0
-var _damage_flash: Node
-var _screen_shake: Node
-var _hitstop: Node
 
 func _ready() -> void:
 	health_component.max_health = health
@@ -27,13 +30,8 @@ func _ready() -> void:
 	hurtbox_component.owner_entity = self
 	hitbox_component.hit_landed.connect(_on_hit_landed)
 
-	_damage_flash = get_node_or_null("/root/Main/DamageFlash")
-	_screen_shake = get_node_or_null("/root/Main/ScreenShake")
-	_hitstop = get_node_or_null("/root/Main/Hitstop")
-
 func _on_hit_landed(_hurtbox: HurtboxComponent) -> void:
-	if _hitstop:
-		_hitstop.trigger_hitstop(0.06)
+	hitstop_requested.emit(HITSTOP_DURATION)
 
 func _physics_process(delta: float) -> void:
 	if _invincible_timer > 0.0:
@@ -52,7 +50,7 @@ func get_input_direction() -> Vector2:
 func update_facing_direction() -> void:
 	var input_dir: Vector2 = get_input_direction()
 	if input_dir != Vector2.ZERO:
-		_facing_direction = input_dir
+		facing_direction = input_dir
 		if input_dir.x < 0:
 			animated_sprite.flip_h = true
 		elif input_dir.x > 0:
@@ -70,9 +68,6 @@ func set_invincible(duration: float) -> void:
 	if _invincible_timer <= 0.0 and animated_sprite:
 		animated_sprite.visible = true
 
-func get_facing_direction() -> Vector2:
-	return _facing_direction
-
 func _on_health_depleted() -> void:
 	state_machine.transition_to("dead")
 
@@ -81,14 +76,12 @@ func _on_damage_taken(amount: int, _knockback: Vector2, from_position: Vector2) 
 		return
 	_invincible_timer = INVINCIBILITY_DURATION
 	health_component.take_damage(amount)
-	if _damage_flash:
-		_damage_flash.trigger()
-	if _screen_shake:
-		_screen_shake.trigger()
+	damage_flash_requested.emit()
+	screen_shake_requested.emit()
 	_flash_sprite()
 	state_machine.transition_to("hurt")
 	var knockback_dir: Vector2 = (global_position - from_position).normalized()
-	velocity = knockback_dir * 200.0
+	velocity = knockback_dir * KNOCKBACK_FORCE
 
 func _flash_sprite() -> void:
 	if not animated_sprite:

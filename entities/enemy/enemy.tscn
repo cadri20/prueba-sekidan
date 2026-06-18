@@ -388,7 +388,7 @@ script = ExtResource("1_script")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1911723405]
 sprite_frames = SubResource("SpriteFrames_18xtp")
-animation = &"up_defence"
+animation = &"idle"
 frame_progress = 0.7169027
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1685347816]
