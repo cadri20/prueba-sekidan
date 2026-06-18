@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bdfoulbxmw2du"
-path="res://.godot/imported/Clouds_03.png-384bada0d8d55726230398d2fd08c9fd.ctex"
+path="res://.godot/imported/Clouds_03.png-f0de89d9d5b986fec4c023b4fdb31ee3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Terrain/Decorations/Clouds/Clouds_03.png"
-dest_files=["res://.godot/imported/Clouds_03.png-384bada0d8d55726230398d2fd08c9fd.ctex"]
+source_file="res://assets/terrain/Decorations/Clouds/Clouds_03.png"
+dest_files=["res://.godot/imported/Clouds_03.png-f0de89d9d5b986fec4c023b4fdb31ee3.ctex"]
 
 [params]
 

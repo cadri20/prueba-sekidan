@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bcg8qons7b8uy"
-path="res://.godot/imported/Lancer_Idle.png-0bc03af6088831a7d43a4f8e845ece8c.ctex"
+path="res://.godot/imported/Lancer_Idle.png-a373d7fb4e8bef5ce0f09012573a2b62.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Units/Purple Units/Lancer/Lancer_Idle.png"
-dest_files=["res://.godot/imported/Lancer_Idle.png-0bc03af6088831a7d43a4f8e845ece8c.ctex"]
+source_file="res://assets/units/Purple Units/Lancer/Lancer_Idle.png"
+dest_files=["res://.godot/imported/Lancer_Idle.png-a373d7fb4e8bef5ce0f09012573a2b62.ctex"]
 
 [params]
 

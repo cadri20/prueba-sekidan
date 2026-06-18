@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dspkrh25w0sd5"
-path="res://.godot/imported/Pawn_Interact Pickaxe.png-f8149f6bbe82f68eeadfbfdfb7227fc6.ctex"
+path="res://.godot/imported/Pawn_Interact Pickaxe.png-ce5c69471dfd1297a9c08d02a3d30d92.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Units/Blue Units/Pawn/Pawn_Interact Pickaxe.png"
-dest_files=["res://.godot/imported/Pawn_Interact Pickaxe.png-f8149f6bbe82f68eeadfbfdfb7227fc6.ctex"]
+source_file="res://assets/units/Blue Units/Pawn/Pawn_Interact Pickaxe.png"
+dest_files=["res://.godot/imported/Pawn_Interact Pickaxe.png-ce5c69471dfd1297a9c08d02a3d30d92.ctex"]
 
 [params]
 

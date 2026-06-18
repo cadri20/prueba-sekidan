@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ci4bto67ashrt"
-path="res://.godot/imported/Pawn_Run Wood.png-770f6c4b320cd217a6439f1f104e7e3c.ctex"
+path="res://.godot/imported/Pawn_Run Wood.png-3942222c19dcd39cc32a54be3bd12c61.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Units/Blue Units/Pawn/Pawn_Run Wood.png"
-dest_files=["res://.godot/imported/Pawn_Run Wood.png-770f6c4b320cd217a6439f1f104e7e3c.ctex"]
+source_file="res://assets/units/Blue Units/Pawn/Pawn_Run Wood.png"
+dest_files=["res://.godot/imported/Pawn_Run Wood.png-3942222c19dcd39cc32a54be3bd12c61.ctex"]
 
 [params]
 

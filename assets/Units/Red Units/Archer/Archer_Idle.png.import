@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dh41yn0ao8l7l"
-path="res://.godot/imported/Archer_Idle.png-72e55b262ddc584bc52e78b1b44e4b9d.ctex"
+path="res://.godot/imported/Archer_Idle.png-34e3f0e6eb398a0150256f836641db88.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Units/Red Units/Archer/Archer_Idle.png"
-dest_files=["res://.godot/imported/Archer_Idle.png-72e55b262ddc584bc52e78b1b44e4b9d.ctex"]
+source_file="res://assets/units/Red Units/Archer/Archer_Idle.png"
+dest_files=["res://.godot/imported/Archer_Idle.png-34e3f0e6eb398a0150256f836641db88.ctex"]
 
 [params]
 

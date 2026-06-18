@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b50fpaqyktwri"
-path="res://.godot/imported/Pawn_Run Meat.png-9eab733f6c698bdfb3636982acb1acee.ctex"
+path="res://.godot/imported/Pawn_Run Meat.png-898e92b2b00fb9b0e6f4680353ec8cb1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Units/Black Units/Pawn/Pawn_Run Meat.png"
-dest_files=["res://.godot/imported/Pawn_Run Meat.png-9eab733f6c698bdfb3636982acb1acee.ctex"]
+source_file="res://assets/units/Black Units/Pawn/Pawn_Run Meat.png"
+dest_files=["res://.godot/imported/Pawn_Run Meat.png-898e92b2b00fb9b0e6f4680353ec8cb1.ctex"]
 
 [params]
 

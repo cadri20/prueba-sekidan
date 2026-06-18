@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://o87af7gm83q2"
-path="res://.godot/imported/Pawn_Idle Knife.png-16e9bd2b1e6ed0d3c4cc751a16eacc77.ctex"
+path="res://.godot/imported/Pawn_Idle Knife.png-2c80e3d5bc3fb36b2b0813afb03ae61b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Units/Purple Units/Pawn/Pawn_Idle Knife.png"
-dest_files=["res://.godot/imported/Pawn_Idle Knife.png-16e9bd2b1e6ed0d3c4cc751a16eacc77.ctex"]
+source_file="res://assets/units/Purple Units/Pawn/Pawn_Idle Knife.png"
+dest_files=["res://.godot/imported/Pawn_Idle Knife.png-2c80e3d5bc3fb36b2b0813afb03ae61b.ctex"]
 
 [params]
 

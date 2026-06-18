@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://0f4yygmu6ly2"
-path="res://.godot/imported/Warrior_Guard.png-bc22f88c6f6bd63fd3bc39a610e88491.ctex"
+path="res://.godot/imported/Warrior_Guard.png-6644a668b95a6336148d9ae27967fde5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Units/Red Units/Warrior/Warrior_Guard.png"
-dest_files=["res://.godot/imported/Warrior_Guard.png-bc22f88c6f6bd63fd3bc39a610e88491.ctex"]
+source_file="res://assets/units/Red Units/Warrior/Warrior_Guard.png"
+dest_files=["res://.godot/imported/Warrior_Guard.png-6644a668b95a6336148d9ae27967fde5.ctex"]
 
 [params]
 

@@ -7,15 +7,12 @@ Proyecto top-down 2D en Godot con un jugador controlado por FSM, enemigo con IA 
 - **Jugador con FSM (5 estados):** `Idle`, `Walk`, `Attack`, `Hurt`, `Dead`. La máquina de estados es genérica —`StateMachine`/`State` se comparten entre jugador y enemigo.
 - **Enemigo con IA (4 estados):** `Patrol` (waypoints circulares autogenerados), `Chase` (persigue al jugador dentro del rango de detección), `Attack` (con fases windup/active/recovery), `Dead`.
 - **Componentes desacoplados:** `HealthComponent`, `HitboxComponent`, `HurtboxComponent` — funcionan de forma independiente sin asumir el tipo de su nodo padre.
-- **Efectos visuales (juice):** screen shake, damage flash (blanco en jugador, rojo en enemigo), hitstop al acertar, parpadeo de invencibilidad, knockback, fade-out al morir.
-- **Barra de vida UI** conectada al `HealthComponent` del jugador.
-- **Mapa generado con TileMapLayers:** suelo, muros perimetrales y obstáculos internos creados proceduralmente en runtime.
 
 ## Instrucciones para abrir y probar
 
 ### Requisitos
 
-- **Godot 4.6** (Forward+ renderer, Jolt Physics2D)
+- **Godot 4.6** 
 - Sin addons externos necesarios
 
 ### Abrir el proyecto
@@ -43,20 +40,6 @@ Proyecto top-down 2D en Godot con un jugador controlado por FSM, enemigo con IA 
 - **HitboxComponent** es un `Area2D` que detecta `HurtboxComponent` y llama a `receive_hit()`. Ignora hurtboxes del mismo owner.
 - **HurtboxComponent** emite `damage_taken(amount, knockback, from_position)`. Cada entidad conecta esta señal a su propia lógica.
 
-### Collision layers
-
-7 capas de física 2D configuradas en `project.godot`:
-
-| Layer | Nombre          | Uso                 |
-| ----- | --------------- | ------------------- |
-| 1     | player          | Cuerpo del jugador  |
-| 2     | enemy           | Cuerpo del enemigo  |
-| 3     | player_hitbox   | Hitbox del jugador  |
-| 4     | player_hurtbox  | Hurtbox del jugador |
-| 5     | enemy_hitbox    | Hitbox del enemigo  |
-| 6     | enemy_hurtbox   | Hurtbox del enemigo |
-| 7     | wall            | Muros del mapa      |
-
 ### Ataque del enemigo — fases
 
 `EnemyAttackState` divide el ataque en tres fases con timers internos:
@@ -64,35 +47,3 @@ Proyecto top-down 2D en Godot con un jugador controlado por FSM, enemigo con IA 
 1. **Windup** (30% del cooldown): preparación, hitbox inactiva.
 2. **Active** (20%): hitbox activa, se intenta infligir daño.
 3. **Recovery** (50%): hitbox desactivada, transición a chase o nuevo ataque si el jugador sigue en rango.
-
-### Efectos visuales
-
-- **Hitstop:** congela `Engine.time_scale` durante ~60ms al acertar (jugador) o recibir daño (enemigo, vía signal).
-- **Screen shake:** desplaza la cámara con intensidad decreciente.
-- **Damage flash:** modulación a blanco brillante (jugador) o rojo (enemigo) con tween de retorno.
-- **Invencibilidad:** el jugador parpadea durante 0.5s tras recibir daño; se ignora daño adicional en ese período.
-- **Knockback:** jugador y enemigo aplican fuerza de empuje en dirección opuesta al origen del daño.
-
-### Generación del mapa
-
-`Arena` genera el TileMap en runtime con tiles de color sólido (gris suelo, marrón muros). Muros perimetrales y obstáculos internos hardcodeados.
-
-## Estructura del proyecto
-
-```
-project/
-├── components/         # HealthComponent, HitboxComponent, HurtboxComponent
-├── effects/            # DamageFlash, ScreenShake, Hitstop
-├── entities/
-│   ├── player/
-│   │   └── states/     # PlayerIdle/Walk/Attack/Hurt/DeadState
-│   └── enemy/
-│       └── states/     # EnemyPatrol/Chase/Attack/DeadState
-├── scenes/             # Main, Arena
-├── ui/                 # HealthBarUI
-└── assets/             # Sprites Tiny Swords — Pixel Frog
-```
-
-## Créditos de assets
-
-Sprites de [Tiny Swords — Pixel Frog](https://pixelfrog-assets.itch.io/tiny-swords)

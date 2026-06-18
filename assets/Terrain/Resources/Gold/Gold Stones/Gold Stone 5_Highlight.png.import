@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c05fwi6jqfd7t"
-path="res://.godot/imported/Gold Stone 5_Highlight.png-d36d19736c70e5e0ce5eccf8aff0fcda.ctex"
+path="res://.godot/imported/Gold Stone 5_Highlight.png-ebce457ce084c092ceb525433a3c3636.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Terrain/Resources/Gold/Gold Stones/Gold Stone 5_Highlight.png"
-dest_files=["res://.godot/imported/Gold Stone 5_Highlight.png-d36d19736c70e5e0ce5eccf8aff0fcda.ctex"]
+source_file="res://assets/terrain/Resources/Gold/Gold Stones/Gold Stone 5_Highlight.png"
+dest_files=["res://.godot/imported/Gold Stone 5_Highlight.png-ebce457ce084c092ceb525433a3c3636.ctex"]
 
 [params]
 

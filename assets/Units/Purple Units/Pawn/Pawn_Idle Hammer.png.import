@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cvo5c0bic2lt6"
-path="res://.godot/imported/Pawn_Idle Hammer.png-f97a9aadef6b14b3af5ea4581f96016f.ctex"
+path="res://.godot/imported/Pawn_Idle Hammer.png-9640d0e433453f6a2eb000c22f4644b3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Units/Purple Units/Pawn/Pawn_Idle Hammer.png"
-dest_files=["res://.godot/imported/Pawn_Idle Hammer.png-f97a9aadef6b14b3af5ea4581f96016f.ctex"]
+source_file="res://assets/units/Purple Units/Pawn/Pawn_Idle Hammer.png"
+dest_files=["res://.godot/imported/Pawn_Idle Hammer.png-9640d0e433453f6a2eb000c22f4644b3.ctex"]
 
 [params]
 

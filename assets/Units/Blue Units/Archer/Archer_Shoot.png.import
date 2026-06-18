@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dea0h1yngvpun"
-path="res://.godot/imported/Archer_Shoot.png-13e27f27091485a86a0b659d5d331f0e.ctex"
+path="res://.godot/imported/Archer_Shoot.png-22eb9cf4a4a805cf8fd3a95bac8e0ce7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Units/Blue Units/Archer/Archer_Shoot.png"
-dest_files=["res://.godot/imported/Archer_Shoot.png-13e27f27091485a86a0b659d5d331f0e.ctex"]
+source_file="res://assets/units/Blue Units/Archer/Archer_Shoot.png"
+dest_files=["res://.godot/imported/Archer_Shoot.png-22eb9cf4a4a805cf8fd3a95bac8e0ce7.ctex"]
 
 [params]
 

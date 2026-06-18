@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bq2egqeuc87ny"
-path="res://.godot/imported/Warrior_Idle.png-ce07dc8335708a65edde948fb2930944.ctex"
+path="res://.godot/imported/Warrior_Idle.png-a1d730be26a0865d26c391de7723b0d4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Units/Red Units/Warrior/Warrior_Idle.png"
-dest_files=["res://.godot/imported/Warrior_Idle.png-ce07dc8335708a65edde948fb2930944.ctex"]
+source_file="res://assets/units/Red Units/Warrior/Warrior_Idle.png"
+dest_files=["res://.godot/imported/Warrior_Idle.png-a1d730be26a0865d26c391de7723b0d4.ctex"]
 
 [params]
 

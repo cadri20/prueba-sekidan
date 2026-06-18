@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://die1fy2bhnuj2"
-path="res://.godot/imported/Lancer_DownRight_Attack.png-d709830a074b09bda04c8e2afe3ffe9b.ctex"
+path="res://.godot/imported/Lancer_DownRight_Attack.png-8ed37ba44377f86740190257049db067.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Units/Black Units/Lancer/Lancer_DownRight_Attack.png"
-dest_files=["res://.godot/imported/Lancer_DownRight_Attack.png-d709830a074b09bda04c8e2afe3ffe9b.ctex"]
+source_file="res://assets/units/Black Units/Lancer/Lancer_DownRight_Attack.png"
+dest_files=["res://.godot/imported/Lancer_DownRight_Attack.png-8ed37ba44377f86740190257049db067.ctex"]
 
 [params]
 

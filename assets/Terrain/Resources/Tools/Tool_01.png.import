@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dv824gd35wy6"
-path="res://.godot/imported/Tool_01.png-274c36b2cefcc5edf583c17e9a645fe8.ctex"
+path="res://.godot/imported/Tool_01.png-96050e7d902873ef19ec6fb4525d49ef.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Terrain/Resources/Tools/Tool_01.png"
-dest_files=["res://.godot/imported/Tool_01.png-274c36b2cefcc5edf583c17e9a645fe8.ctex"]
+source_file="res://assets/terrain/Resources/Tools/Tool_01.png"
+dest_files=["res://.godot/imported/Tool_01.png-96050e7d902873ef19ec6fb4525d49ef.ctex"]
 
 [params]
 

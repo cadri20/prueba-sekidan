@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dhhnqsc7pa27j"
-path="res://.godot/imported/Lancer_Up_Defence.png-34e0abd22618a4fe2991d87972838d4b.ctex"
+path="res://.godot/imported/Lancer_Up_Defence.png-d31126cc3ae89258822870495b13f329.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Units/Yellow Units/Lancer/Lancer_Up_Defence.png"
-dest_files=["res://.godot/imported/Lancer_Up_Defence.png-34e0abd22618a4fe2991d87972838d4b.ctex"]
+source_file="res://assets/units/Yellow Units/Lancer/Lancer_Up_Defence.png"
+dest_files=["res://.godot/imported/Lancer_Up_Defence.png-d31126cc3ae89258822870495b13f329.ctex"]
 
 [params]
 

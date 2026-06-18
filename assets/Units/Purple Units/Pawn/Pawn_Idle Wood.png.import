@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dijdvj7u6yflv"
-path="res://.godot/imported/Pawn_Idle Wood.png-55d12168ff98d953e92d087db545fc2a.ctex"
+path="res://.godot/imported/Pawn_Idle Wood.png-0e42365f94cc388f845fec07bff6aa1d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Units/Purple Units/Pawn/Pawn_Idle Wood.png"
-dest_files=["res://.godot/imported/Pawn_Idle Wood.png-55d12168ff98d953e92d087db545fc2a.ctex"]
+source_file="res://assets/units/Purple Units/Pawn/Pawn_Idle Wood.png"
+dest_files=["res://.godot/imported/Pawn_Idle Wood.png-0e42365f94cc388f845fec07bff6aa1d.ctex"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ct6ikrgsh825r"
-path="res://.godot/imported/Bushe1.png-391c758c6535cd5d9a58a8c3cc47f443.ctex"
+path="res://.godot/imported/Bushe1.png-d16877377a3b366badab76d0b8994322.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Terrain/Decorations/Bushes/Bushe1.png"
-dest_files=["res://.godot/imported/Bushe1.png-391c758c6535cd5d9a58a8c3cc47f443.ctex"]
+source_file="res://assets/terrain/Decorations/Bushes/Bushe1.png"
+dest_files=["res://.godot/imported/Bushe1.png-d16877377a3b366badab76d0b8994322.ctex"]
 
 [params]
 

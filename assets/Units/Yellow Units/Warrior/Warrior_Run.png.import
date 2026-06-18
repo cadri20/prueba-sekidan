@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://tm22g454y6hp"
-path="res://.godot/imported/Warrior_Run.png-94f90649df501b8060486581c8173449.ctex"
+path="res://.godot/imported/Warrior_Run.png-78fd8d355979e3529432924cc030908e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Units/Yellow Units/Warrior/Warrior_Run.png"
-dest_files=["res://.godot/imported/Warrior_Run.png-94f90649df501b8060486581c8173449.ctex"]
+source_file="res://assets/units/Yellow Units/Warrior/Warrior_Run.png"
+dest_files=["res://.godot/imported/Warrior_Run.png-78fd8d355979e3529432924cc030908e.ctex"]
 
 [params]
 

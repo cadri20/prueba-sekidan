@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bgdlxilmdfvg0"
-path="res://.godot/imported/Shadow.png-8aaa2bd2daa29c42f43524a7c9a452e6.ctex"
+path="res://.godot/imported/Shadow.png-7adec0c0cd0f383cc16aae0ec1984c97.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Terrain/Tileset/Shadow.png"
-dest_files=["res://.godot/imported/Shadow.png-8aaa2bd2daa29c42f43524a7c9a452e6.ctex"]
+source_file="res://assets/terrain/Tileset/Shadow.png"
+dest_files=["res://.godot/imported/Shadow.png-7adec0c0cd0f383cc16aae0ec1984c97.ctex"]
 
 [params]
 

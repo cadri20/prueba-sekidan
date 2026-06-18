@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bfm6gr7snccew"
-path="res://.godot/imported/Pawn_Interact Axe.png-472598289895991baa4bef83f25fd6c4.ctex"
+path="res://.godot/imported/Pawn_Interact Axe.png-a09ebc2f6772bf45c0033a1f649b76b2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Units/Yellow Units/Pawn/Pawn_Interact Axe.png"
-dest_files=["res://.godot/imported/Pawn_Interact Axe.png-472598289895991baa4bef83f25fd6c4.ctex"]
+source_file="res://assets/units/Yellow Units/Pawn/Pawn_Interact Axe.png"
+dest_files=["res://.godot/imported/Pawn_Interact Axe.png-a09ebc2f6772bf45c0033a1f649b76b2.ctex"]
 
 [params]
 

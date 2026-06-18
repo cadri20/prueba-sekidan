@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://nvimuj4yr0av"
-path="res://.godot/imported/Pawn_Idle Pickaxe.png-a6241508f949bea8301de0ed535d03f8.ctex"
+path="res://.godot/imported/Pawn_Idle Pickaxe.png-ba69db1c8e0690111aae366e655f7afc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Units/Black Units/Pawn/Pawn_Idle Pickaxe.png"
-dest_files=["res://.godot/imported/Pawn_Idle Pickaxe.png-a6241508f949bea8301de0ed535d03f8.ctex"]
+source_file="res://assets/units/Black Units/Pawn/Pawn_Idle Pickaxe.png"
+dest_files=["res://.godot/imported/Pawn_Idle Pickaxe.png-ba69db1c8e0690111aae366e655f7afc.ctex"]
 
 [params]
 

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://0veoowsaw36p"
-path="res://.godot/imported/Tilemap_color5.png-cda64cb748c6ed4b002ff21ec7c59261.ctex"
+path="res://.godot/imported/Tilemap_color5.png-b3082e472283dab9eae8953ffcbd2db3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Terrain/Tileset/Tilemap_color5.png"
-dest_files=["res://.godot/imported/Tilemap_color5.png-cda64cb748c6ed4b002ff21ec7c59261.ctex"]
+source_file="res://assets/terrain/Tileset/Tilemap_color5.png"
+dest_files=["res://.godot/imported/Tilemap_color5.png-b3082e472283dab9eae8953ffcbd2db3.ctex"]
 
 [params]
 

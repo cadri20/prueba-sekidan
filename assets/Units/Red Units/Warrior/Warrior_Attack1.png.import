@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cxa6ec5wgeg5l"
-path="res://.godot/imported/Warrior_Attack1.png-e404ec7b72feb4439270adc858d4c261.ctex"
+path="res://.godot/imported/Warrior_Attack1.png-3e10831c9291661a3b811a55546d655c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Units/Red Units/Warrior/Warrior_Attack1.png"
-dest_files=["res://.godot/imported/Warrior_Attack1.png-e404ec7b72feb4439270adc858d4c261.ctex"]
+source_file="res://assets/units/Red Units/Warrior/Warrior_Attack1.png"
+dest_files=["res://.godot/imported/Warrior_Attack1.png-3e10831c9291661a3b811a55546d655c.ctex"]
 
 [params]
 
