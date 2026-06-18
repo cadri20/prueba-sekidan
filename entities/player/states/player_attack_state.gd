@@ -15,6 +15,7 @@ func enter() -> void:
 		_animated_sprite.play("attack")
 	if _hitbox:
 		_hitbox.set_deferred("monitoring", true)
+	_player.update_hitbox_position()
 	_timer = 0.0
 
 func physics_update(delta: float) -> void:

@@ -8,6 +8,9 @@ extends CharacterBody2D
 @onready var state_machine: StateMachine = $StateMachine
 @onready var hurtbox_component: HurtboxComponent = $HurtboxComponent
 @onready var hitbox_component: HitboxComponent = $HitboxComponent
+@onready var hitbox_collision: CollisionShape2D = $HitboxComponent/CollisionShape2D
+
+const HITBOX_OFFSET_X: float = 20.0
 
 var _facing_direction: Vector2 = Vector2.DOWN
 var _damage_flash: Node
@@ -47,6 +50,13 @@ func update_facing_direction() -> void:
 			animated_sprite.flip_h = true
 		elif input_dir.x > 0:
 			animated_sprite.flip_h = false
+	update_hitbox_position()
+
+func update_hitbox_position() -> void:
+	if not hitbox_collision:
+		return
+	var offset_x: float = -HITBOX_OFFSET_X if animated_sprite.flip_h else HITBOX_OFFSET_X
+	hitbox_collision.position.x = offset_x
 
 func get_facing_direction() -> Vector2:
 	return _facing_direction
