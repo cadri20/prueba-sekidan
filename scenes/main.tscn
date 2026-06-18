@@ -68,3 +68,7 @@ position = Vector2(761, 287)
 
 [node name="Player" parent="." unique_id=1119992188 instance=ExtResource("1_o5qli")]
 position = Vector2(404, 138)
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
