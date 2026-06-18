@@ -61,7 +61,6 @@ func _on_damage_taken(amount: int, knockback: Vector2, from_position: Vector2) -
 	if _screen_shake:
 		_screen_shake.trigger()
 	_flash_sprite()
-	state_machine.transition_to("hurt")
 	var knockback_dir: Vector2 = (global_position - from_position).normalized()
 	velocity = knockback_dir * 200.0
 

@@ -16,7 +16,7 @@
 [ext_resource type="Script" uid="uid://n84cpvwd8p3m" path="res://entities/enemy/states/enemy_patrol_state.gd" id="13"]
 [ext_resource type="Script" uid="uid://b5pv4pvpd7t8q" path="res://entities/enemy/states/enemy_chase_state.gd" id="14"]
 [ext_resource type="Script" uid="uid://cq5rghkksxyy2" path="res://entities/enemy/states/enemy_attack_state.gd" id="15"]
-[ext_resource type="Script" uid="uid://bsk6lvcgm0wt" path="res://entities/enemy/states/enemy_hurt_state.gd" id="16"]
+
 [ext_resource type="Script" uid="uid://1xayq7v8y3va" path="res://entities/enemy/states/enemy_dead_state.gd" id="17"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_t1g2p"]
@@ -426,8 +426,7 @@ script = ExtResource("14")
 [node name="attack" type="Node" parent="StateMachine" unique_id=526959718]
 script = ExtResource("15")
 
-[node name="hurt" type="Node" parent="StateMachine" unique_id=1500963074]
-script = ExtResource("16")
+
 
 [node name="dead" type="Node" parent="StateMachine" unique_id=1456959447]
 script = ExtResource("17")
