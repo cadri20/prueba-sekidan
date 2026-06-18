@@ -263,7 +263,7 @@ shape = SubResource("CircleShape2D_6aj3x")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1594857982]
 sprite_frames = SubResource("SpriteFrames_3v2ag")
-animation = &"attack"
+animation = &"idle"
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1000622519]
 script = ExtResource("7_qcjpx")
