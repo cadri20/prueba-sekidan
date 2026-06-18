@@ -15,12 +15,12 @@ func physics_update(_delta: float) -> void:
 	if _enemy._is_player_in_detection_range():
 		state_machine.transition_to("chase")
 		return
-	var target: Vector2 = _enemy._patrol_points[_enemy._current_patrol_index]
+	var target: Vector2 = _enemy.get_current_patrol_point()
 	var dir: Vector2 = (target - _enemy.global_position).normalized()
 	_enemy.velocity = dir * 50.0
 	_enemy.move_and_slide()
 	if _enemy.global_position.distance_to(target) < 20.0:
-		_enemy._current_patrol_index = (_enemy._current_patrol_index + 1) % _enemy._patrol_points.size()
+		_enemy.advance_patrol_point()
 	if dir != Vector2.ZERO:
 		_enemy._facing_direction = dir
 		_enemy.update_sprite_facing()

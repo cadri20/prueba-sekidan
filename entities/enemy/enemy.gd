@@ -35,6 +35,12 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	_player = get_tree().get_first_node_in_group("player")
 
+func get_current_patrol_point() -> Vector2:
+	return _patrol_points[_current_patrol_index]
+
+func advance_patrol_point() -> void:
+	_current_patrol_index = (_current_patrol_index + 1) % _patrol_points.size()
+
 func _generate_patrol_points() -> void:
 	for i in 4:
 		var angle: float = TAU * float(i) / 4.0
