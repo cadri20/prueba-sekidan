@@ -11,6 +11,8 @@ signal health_depleted
 @export var attack_range: float = 50.0
 @export var attack_cooldown: float = 1.0
 
+const HITBOX_OFFSET: float = 28.0
+
 @onready var health_component: HealthComponent = $HealthComponent
 @onready var hurtbox_component: HurtboxComponent = $HurtboxComponent
 @onready var hitbox_component: HitboxComponent = $HitboxComponent
@@ -80,3 +82,10 @@ func update_sprite_facing() -> void:
 	if not sprite:
 		return
 	sprite.flip_h = _facing_direction.x < 0
+
+func update_hitbox_position() -> void:
+	var hitbox_collision: CollisionShape2D = get_node_or_null("HitboxComponent/CollisionShape2D") as CollisionShape2D
+	if not hitbox_collision:
+		return
+	var dir: Vector2 = _facing_direction.normalized()
+	hitbox_collision.position = dir * HITBOX_OFFSET
