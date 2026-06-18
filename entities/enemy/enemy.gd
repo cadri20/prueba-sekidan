@@ -74,3 +74,9 @@ func _flash_sprite() -> void:
 
 func get_facing_direction() -> Vector2:
 	return _facing_direction
+
+func update_sprite_facing() -> void:
+	var sprite: AnimatedSprite2D = get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D
+	if not sprite:
+		return
+	sprite.flip_h = _facing_direction.x < 0

@@ -26,6 +26,7 @@ func physics_update(_delta: float) -> void:
 	_enemy.velocity = dir * 120.0
 	_enemy.move_and_slide()
 	_enemy._facing_direction = dir
+	_enemy.update_sprite_facing()
 	if player_body.global_position.distance_to(_enemy.global_position) <= _enemy.attack_range:
 		state_machine.transition_to("attack")
 

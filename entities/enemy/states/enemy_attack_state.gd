@@ -21,6 +21,7 @@ func physics_update(delta: float) -> void:
 		return
 	_attack_timer -= delta
 	_enemy._facing_direction = (player_body.global_position - _enemy.global_position).normalized()
+	_enemy.update_sprite_facing()
 	_enemy.velocity = Vector2.ZERO
 	_enemy.move_and_slide()
 	if _attack_timer <= 0.0:

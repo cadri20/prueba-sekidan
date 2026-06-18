@@ -23,6 +23,7 @@ func physics_update(_delta: float) -> void:
 		_enemy._current_patrol_index = (_enemy._current_patrol_index + 1) % _enemy._patrol_points.size()
 	if dir != Vector2.ZERO:
 		_enemy._facing_direction = dir
+		_enemy.update_sprite_facing()
 
 func exit() -> void:
 	pass
