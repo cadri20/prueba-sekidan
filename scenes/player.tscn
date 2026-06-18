@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://r3fmgm1emhxc"]
 
-[ext_resource type="Script" uid="uid://bgm7xfx740e2e" path="res://entities/player/player.gd" id="1_g2els"]
+[ext_resource type="Script" uid="uid://bgm7xfx740e2e" path="res://scripts/player/player.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://dkmgn4rx0hoyh" path="res://assets/Units/Black Units/Warrior/Warrior_Attack1.png" id="2_dqkch"]
 [ext_resource type="Texture2D" uid="uid://dktwl0lxs5wfl" path="res://assets/Units/Black Units/Warrior/Warrior_Idle.png" id="2_qhqgy"]
 [ext_resource type="Texture2D" uid="uid://caqbo0owl4syk" path="res://assets/Units/Black Units/Warrior/Warrior_Run.png" id="4_qlg0r"]
@@ -9,12 +9,12 @@
 [ext_resource type="Script" uid="uid://cy8e74dssebi4" path="res://components/health_component.gd" id="7_qcjpx"]
 [ext_resource type="Script" uid="uid://phb0gpo7ur0b" path="res://components/hurtbox_component.gd" id="8_ob38u"]
 [ext_resource type="Script" uid="uid://dl6q1vovhmcdk" path="res://components/hitbox_component.gd" id="9_3tjej"]
-[ext_resource type="Script" uid="uid://c8p0kl70xq5so" path="res://entities/player/states/state_machine.gd" id="10_f023i"]
-[ext_resource type="Script" uid="uid://1j50xcjwa6kr" path="res://entities/player/states/player_idle_state.gd" id="11_fgh5u"]
-[ext_resource type="Script" uid="uid://dck2tvtrw4jin" path="res://entities/player/states/player_walk_state.gd" id="12_jkl9u"]
-[ext_resource type="Script" uid="uid://dvf432rfd35ve" path="res://entities/player/states/player_attack_state.gd" id="13_mnop"]
-[ext_resource type="Script" uid="uid://b3jhq8224388p" path="res://entities/player/states/player_hurt_state.gd" id="14_qrst"]
-[ext_resource type="Script" uid="uid://c0h5850578rqt" path="res://entities/player/states/player_dead_state.gd" id="15_uvwx"]
+[ext_resource type="Script" uid="uid://c8p0kl70xq5so" path="res://scripts/player/states/state_machine.gd" id="10_f023i"]
+[ext_resource type="Script" uid="uid://1j50xcjwa6kr" path="res://scripts/player/states/player_idle_state.gd" id="11_fgh5u"]
+[ext_resource type="Script" uid="uid://dck2tvtrw4jin" path="res://scripts/player/states/player_walk_state.gd" id="12_jkl9u"]
+[ext_resource type="Script" uid="uid://dvf432rfd35ve" path="res://scripts/player/states/player_attack_state.gd" id="13_mnop"]
+[ext_resource type="Script" uid="uid://b3jhq8224388p" path="res://scripts/player/states/player_hurt_state.gd" id="14_qrst"]
+[ext_resource type="Script" uid="uid://c0h5850578rqt" path="res://scripts/player/states/player_dead_state.gd" id="15_uvwx"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6aj3x"]
 radius = 16.0

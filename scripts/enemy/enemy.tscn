@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c8csd8g1m8sqk"]
 
 [ext_resource type="Texture2D" uid="uid://bfb2vrxsw0jym" path="res://assets/Units/Black Units/Lancer/Lancer_Down_Attack.png" id="1_721x4"]
-[ext_resource type="Script" uid="uid://cehg0p4tx4b65" path="res://entities/enemy/enemy.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://cehg0p4tx4b65" path="res://scripts/enemy/enemy.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://ch4wyohomoo7w" path="res://assets/Units/Black Units/Lancer/Lancer_Down_Defence.png" id="2_eaj7m"]
 [ext_resource type="Texture2D" uid="uid://bsk56b7lf6a5a" path="res://assets/Units/Black Units/Lancer/Lancer_Idle.png" id="3_a8fs5"]
 [ext_resource type="Texture2D" uid="uid://2lpcd2ygs7kr" path="res://assets/Units/Black Units/Lancer/Lancer_Right_Attack.png" id="4_7vrfk"]
@@ -12,12 +12,15 @@
 [ext_resource type="Script" uid="uid://cy8e74dssebi4" path="res://components/health_component.gd" id="9"]
 [ext_resource type="Script" uid="uid://phb0gpo7ur0b" path="res://components/hurtbox_component.gd" id="10"]
 [ext_resource type="Script" uid="uid://dl6q1vovhmcdk" path="res://components/hitbox_component.gd" id="11"]
-[ext_resource type="Script" uid="uid://c8p0kl70xq5so" path="res://entities/player/states/state_machine.gd" id="12"]
-[ext_resource type="Script" uid="uid://n84cpvwd8p3m" path="res://entities/enemy/states/enemy_patrol_state.gd" id="13"]
-[ext_resource type="Script" uid="uid://b5pv4pvpd7t8q" path="res://entities/enemy/states/enemy_chase_state.gd" id="14"]
-[ext_resource type="Script" uid="uid://cq5rghkksxyy2" path="res://entities/enemy/states/enemy_attack_state.gd" id="15"]
+[ext_resource type="Script" uid="uid://c8p0kl70xq5so" path="res://scripts/player/states/state_machine.gd" id="12"]
+[ext_resource type="Script" uid="uid://n84cpvwd8p3m" path="res://scripts/enemy/states/enemy_patrol_state.gd" id="13"]
+[ext_resource type="Script" uid="uid://b5pv4pvpd7t8q" path="res://scripts/enemy/states/enemy_chase_state.gd" id="14"]
+[ext_resource type="Script" uid="uid://cq5rghkksxyy2" path="res://scripts/enemy/states/enemy_attack_state.gd" id="15"]
+[ext_resource type="Script" uid="uid://1xayq7v8y3va" path="res://scripts/enemy/states/enemy_dead_state.gd" id="17"]
 
-[ext_resource type="Script" uid="uid://1xayq7v8y3va" path="res://entities/enemy/states/enemy_dead_state.gd" id="17"]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_body"]
+radius = 12.0
+height = 28.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_t1g2p"]
 atlas = ExtResource("1_721x4")
@@ -377,10 +380,6 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_body"]
-radius = 12.0
-height = 28.0
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_a1b2c"]
 radius = 32.0
 
@@ -389,7 +388,6 @@ radius = 32.0
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1756326506]
 collision_layer = 2
-collision_mask = 1
 script = ExtResource("1_script")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=782349100]
@@ -434,8 +432,6 @@ script = ExtResource("14")
 
 [node name="attack" type="Node" parent="StateMachine" unique_id=526959718]
 script = ExtResource("15")
-
-
 
 [node name="dead" type="Node" parent="StateMachine" unique_id=1456959447]
 script = ExtResource("17")
